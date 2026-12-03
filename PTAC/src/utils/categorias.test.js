@@ -29,6 +29,10 @@ describe('filtrarCategorias', () => {
     expect(filtrarCategorias(lista, 'xyz')).toEqual([])
   })
 })
+it('ignora acentos na busca', () => {
+  expect(filtrarCategorias(lista, 'alimentacao')).toHaveLength(1)
+  expect(filtrarCategorias(lista, 'salario')[0].id).toBe(3)
+})
 
 describe('validarCategoria', () => {
   it('normaliza dados válidos', () => {

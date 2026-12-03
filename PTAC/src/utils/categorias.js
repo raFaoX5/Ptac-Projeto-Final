@@ -7,12 +7,23 @@ export function getId(item) {
   return item?._id ?? item?.id
 }
 
-// RF05: filtra no cliente pelo nome (ignora maiúsculas).
-export function filtrarCategorias(lista, termo) {
-  const alvo = termo.trim().toLowerCase()
-  if (!alvo) return lista
-  return lista.filter((c) => c.nome.toLowerCase().includes(alvo))
+function normalizar(texto) {
+  return String(texto ?? '')
+    .normalize('NFD')                 // separa letra + acento: "ç" -> "c" + "¸"
+    .replace(/[\u0300-\u036f]/g, '')  // remove as marcas de acento
+    .toLowerCase()
+    .trim()
 }
+
+// RF05: filtra no cliente pelo nome (ignora maiúsculas e acentos).
+export function filtrarCategorias(lista, termo) {
+  const alvo = normalizar(termo)
+  if (!alvo) return lista
+  return lista.filter((c) => normalizar(c.nome).includes(alvo))
+}
+
+
+
 
 // RF06: valida e normaliza os dados do formulário. Lança Error se inválido.
 export function validarCategoria({ nome, tipo, limitePercentual }) {
