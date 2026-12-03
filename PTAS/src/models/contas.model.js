@@ -25,3 +25,9 @@ export async function remover(id) {
  const resultado = await colecao(NOME_COLECAO).deleteOne({ id });
  return resultado.deletedCount > 0;
 } 
+
+
+export async function removerDoUsuario(usuarioId) {
+  const resultado = await colecao(NOME_COLECAO).deleteMany({ usuarioId });
+  return resultado.deletedCount;
+}

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { apiGet, apiPost, extrairItem, extrairLista } from '../api.js'
+import { apiDelete, apiGet, apiPost, extrairItem, extrairLista } from '../api.js'
 import { getId } from '../utils/categorias.js'
 
 // A API não tem login: o usuário é identificado pelo header x-user-id.
@@ -9,6 +9,7 @@ export function UsuarioBar({ usuarioId, onSelecionar }) {
   const [erro, setErro] = useState('')
   const [novo, setNovo] = useState({ nome: '', email: '' })
   const [criando, setCriando] = useState(false)
+  const [excluindo, setExcluindo] = useState(false)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -60,6 +61,27 @@ export function UsuarioBar({ usuarioId, onSelecionar }) {
     }
   }
 
+  // Exclui o usuário selecionado (a API também apaga contas, categorias e lançamentos dele).
+  async function excluir() {
+    const atual = usuarios.find((u) => String(getId(u)) === String(usuarioId))
+    if (!atual) return
+    const confirmou = window.confirm(
+      `Excluir o usuário "${atual.nome}"?\n\nIsso também apaga TODAS as contas, categorias e lançamentos dele. Não dá para desfazer.`
+    )
+    if (!confirmou) return
+    setErro('')
+    setExcluindo(true)
+    try {
+      await apiDelete(`/usuarios/${getId(atual)}`)
+      setUsuarios((lista) => lista.filter((u) => String(getId(u)) !== String(getId(atual))))
+      onSelecionar(null)
+    } catch (e) {
+      setErro(e.message)
+    } finally {
+      setExcluindo(false)
+    }
+  }
+
   return (
     <section className="usuario-bar" aria-label="usuário">
       <label>
@@ -73,6 +95,12 @@ export function UsuarioBar({ usuarioId, onSelecionar }) {
           ))}
         </select>
       </label>
+
+      {usuarioId !== null && (
+        <button type="button" className="perigo" onClick={excluir} disabled={excluindo || criando}>
+          {excluindo ? 'Excluindo…' : 'Excluir usuário'}
+        </button>
+      )}
 
       <form className="usuario-novo" onSubmit={criar} noValidate>
         <input
