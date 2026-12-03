@@ -1,5 +1,7 @@
 # Controle Financeiro — Projeto Final (PTAS3 + PTAC4)
 
+Henrique Dorazzi dos Reis e Rafael de Almeida Sousa Rodrigues
+
 Aplicação de **controle financeiro pessoal**, dividida em duas partes:
 
 | Pasta | O que é | Porta |
