@@ -3,6 +3,7 @@ import { apiDelete, apiGet, apiPost, apiPut, extrairItem, extrairLista, getUsuar
 import { filtrarCategorias, getId, montarPayload } from './utils/categorias.js'
 import { Busca } from './components/Busca.jsx'
 import { CategoriaForm } from './components/CategoriaForm.jsx'
+import { LancamentosPage } from './components/LancamentosPage.jsx'
 import { ListaCategorias } from './components/ListaCategorias.jsx'
 import { UsuarioBar } from './components/UsuarioBar.jsx'
 
@@ -17,6 +18,7 @@ function App() {
   const [salvando, setSalvando] = useState(false)
   const [erroForm, setErroForm] = useState('')
   const [aviso, setAviso] = useState('')
+  const [aba, setAba] = useState('categorias')
 
   function selecionarUsuario(id) {
     setUsuarioId(id) // atualiza o header x-user-id usado pelo api.js
@@ -107,13 +109,34 @@ function App() {
     <div className="app">
       <header className="cabecalho">
         <h1>Controle Financeiro</h1>
-        <p>Categorias de receitas e despesas</p>
+        <p>Categorias e lançamentos de receitas e despesas</p>
         <UsuarioBar usuarioId={usuarioId} onSelecionar={selecionarUsuario} />
       </header>
 
       {usuarioId === null ? (
-        <p className="mensagem">Selecione ou crie um usuário para gerenciar as categorias.</p>
+        <p className="mensagem">Selecione ou crie um usuário para gerenciar as categorias e lançamentos.</p>
       ) : (
+        <>
+        <nav className="abas" aria-label="seções">
+          <button
+            type="button"
+            className={aba === 'categorias' ? '' : 'secundario'}
+            onClick={() => setAba('categorias')}
+          >
+            Categorias
+          </button>
+          <button
+            type="button"
+            className={aba === 'lancamentos' ? '' : 'secundario'}
+            onClick={() => setAba('lancamentos')}
+          >
+            Lançamentos
+          </button>
+        </nav>
+
+        {aba === 'lancamentos' ? (
+          <LancamentosPage usuarioId={usuarioId} />
+        ) : (
         <main className="conteudo">
           <section className="regiao-form">
             <CategoriaForm
@@ -148,6 +171,8 @@ function App() {
             />
           </section>
         </main>
+        )}
+        </>
       )}
     </div>
   )

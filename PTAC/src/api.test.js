@@ -60,3 +60,13 @@ describe('requisições (fetch simulado)', () => {
     await expect(apiGet('/categorias')).rejects.toThrow('Dados inválidos')
   })
 })
+
+describe('extrairItem com lançamento (campo "data" é texto)', () => {
+  it('não confunde a data do lançamento com o envelope { data }', () => {
+    const lancamento = { id: 1, tipo: 'receita', valor: 100, data: '2026-12-03' }
+    expect(extrairItem(lancamento)).toEqual(lancamento)
+  })
+  it('continua desembrulhando o envelope { data: {...} }', () => {
+    expect(extrairItem({ data: { id: 2, nome: 'X' } })).toEqual({ id: 2, nome: 'X' })
+  })
+})

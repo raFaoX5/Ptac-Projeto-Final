@@ -47,8 +47,10 @@ export function extrairLista(resposta) {
 
 // Item único: aceita objeto direto ou { data: {...} }.
 export function extrairItem(resposta) {
-  if (resposta && typeof resposta === 'object' && resposta.data && !Array.isArray(resposta.data)) {
-    return resposta.data
+
+  const dados = resposta?.data
+  if (dados && typeof dados === 'object' && !Array.isArray(dados)) {
+    return dados
   }
   return resposta
 }
