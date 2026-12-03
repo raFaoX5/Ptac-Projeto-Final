@@ -117,61 +117,61 @@ function App() {
         <p className="mensagem">Selecione ou crie um usuário para gerenciar as categorias e lançamentos.</p>
       ) : (
         <>
-        <nav className="abas" aria-label="seções">
-          <button
-            type="button"
-            className={aba === 'categorias' ? '' : 'secundario'}
-            onClick={() => setAba('categorias')}
-          >
-            Categorias
-          </button>
-          <button
-            type="button"
-            className={aba === 'lancamentos' ? '' : 'secundario'}
-            onClick={() => setAba('lancamentos')}
-          >
-            Lançamentos
-          </button>
-        </nav>
+          <nav className="abas" aria-label="seções">
+            <button
+              type="button"
+              className={aba === 'categorias' ? '' : 'secundario'}
+              onClick={() => setAba('categorias')}
+            >
+              Categorias
+            </button>
+            <button
+              type="button"
+              className={aba === 'lancamentos' ? '' : 'secundario'}
+              onClick={() => setAba('lancamentos')}
+            >
+              Lançamentos
+            </button>
+          </nav>
 
-        {aba === 'lancamentos' ? (
-          <LancamentosPage usuarioId={usuarioId} />
-        ) : (
-        <main className="conteudo">
-          <section className="regiao-form">
-            <CategoriaForm
-              editando={editando}
-              onSubmit={salvar}
-              onCancelar={() => {
-                setEditando(null)
-                setErroForm('')
-              }}
-              salvando={salvando}
-              erroApi={erroForm}
-            />
-          </section>
+          {aba === 'lancamentos' ? (
+            <LancamentosPage usuarioId={usuarioId} />
+          ) : (
+            <main className="conteudo">
+              <section className="regiao-form">
+                <CategoriaForm
+                  editando={editando}
+                  onSubmit={salvar}
+                  onCancelar={() => {
+                    setEditando(null)
+                    setErroForm('')
+                  }}
+                  salvando={salvando}
+                  erroApi={erroForm}
+                />
+              </section>
 
-          <section className="regiao-lista">
-            <h2>Categorias</h2>
-            <Busca valor={busca} onChange={setBusca} />
-            {aviso && <p className="mensagem sucesso" role="status">{aviso}</p>}
-            <ListaCategorias
-              categorias={visiveis}
-              totalGeral={categorias.length}
-              carregando={carregando}
-              erro={erro}
-              onTentarNovamente={() => setTentativa((n) => n + 1)}
-              onEditar={(c) => {
-                setEditando(c)
-                setErroForm('')
-                setAviso('')
-              }}
-              onExcluir={excluir}
-              ocupado={salvando}
-            />
-          </section>
-        </main>
-        )}
+              <section className="regiao-lista">
+                <h2>Categorias</h2>
+                <Busca valor={busca} onChange={setBusca} />
+                {aviso && <p className="mensagem sucesso" role="status">{aviso}</p>}
+                <ListaCategorias
+                  categorias={visiveis}
+                  totalGeral={categorias.length}
+                  carregando={carregando}
+                  erro={erro}
+                  onTentarNovamente={() => setTentativa((n) => n + 1)}
+                  onEditar={(c) => {
+                    setEditando(c)
+                    setErroForm('')
+                    setAviso('')
+                  }}
+                  onExcluir={excluir}
+                  ocupado={salvando}
+                />
+              </section>
+            </main>
+          )}
         </>
       )}
     </div>

@@ -73,3 +73,31 @@ export function ordenarLancamentos(lista) {
     return (b.id ?? 0) - (a.id ?? 0)
   })
 }
+
+export function calcularSaldos(contas, lancamentos) {
+  const centavos = (n) => Math.round(Number(n ?? 0) * 100)
+  let totalReceitas = 0
+  let totalDespesas = 0
+  let totalSaldo = 0
+
+  const porConta = contas.map((conta) => {
+    const id = conta._id ?? conta.id
+    let receitas = 0
+    let despesas = 0
+    for (const l of lancamentos) {
+      if (l.contaId !== id) continue
+      if (l.tipo === 'receita') receitas += centavos(l.valor)
+      else despesas += centavos(l.valor)
+    }
+    const saldo = centavos(conta.saldoInicial) + receitas - despesas
+    totalReceitas += receitas
+    totalDespesas += despesas
+    totalSaldo += saldo
+    return { conta, receitas: receitas / 100, despesas: despesas / 100, saldo: saldo / 100 }
+  })
+
+  return {
+    porConta,
+    total: { receitas: totalReceitas / 100, despesas: totalDespesas / 100, saldo: totalSaldo / 100 },
+  }
+}
